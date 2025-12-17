@@ -1,0 +1,77 @@
+# Cursor Rules für deutsche-hecke.fashion
+
+## Projekt-Identität (KRITISCH)
+
+**Dies ist eine Bagisto E-Commerce Installation auf Laravel 11, NICHT ein Standard-Laravel-Projekt.**
+
+### Kern-Informationen
+- **Framework**: Laravel 11
+- **E-Commerce**: Bagisto
+- **PHP**: 8.2+
+- **Development**: Laravel Sail (Docker)
+- **Code Standards**: Laravel Pint (PSR-12)
+
+## Code-Standards
+
+### Laravel Pint
+- **IMMER** Laravel Pint Standards einhalten
+- Preset: `laravel` (PSR-12)
+- Ausführung: `sail pint` oder `./vendor/bin/sail pint`
+- Konfiguration in `pint.json`
+
+### PHP Coding Standards
+- PSR-12 Extended Coding Style Guide
+- Moderne PHP 8.2+ Features verwenden
+- Type Declarations für alle Methoden
+- Return Types explizit deklarieren
+- **KEINE** Legacy-Syntax (kein `var`, kein `require_once` in Klassen, etc.)
+
+## Development Environment
+
+### Laravel Sail
+- **ALLE** Befehle über Sail ausführen: `sail [command]`
+- Docker-Container: PHP 8.3, MySQL 8.0, Redis, Elasticsearch, Kibana, Mailpit
+- Ports: Application (80), Vite (5173), MySQL (3306), Redis (6379)
+
+### Befehle
+- `sail artisan [command]` - Artisan Befehle
+- `sail composer [command]` - Composer Befehle
+- `sail pint` - Code Formatting
+- `sail npm [command]` - NPM Befehle
+
+## Projekt-Struktur
+
+### Package-Architektur
+- **Bagisto Core**: `packages/Webkul/*` - NICHT modifizieren ohne guten Grund
+- **Custom Packages**: `packages/Webkult/*` - Eigene Packages hier
+- **App Code**: `app/` - Standard Laravel App-Code
+
+### Autoloading
+- `App\` → `app/`
+- `Webkul\*` → `packages/Webkul/*/src`
+- `Webkult\*` → `packages/Webkult/*/src`
+
+## Wichtige Hinweise
+
+1. **Bagisto-spezifisch**: Bagisto verwendet eine modulare Package-Architektur. Neue Features sollten als Packages erstellt werden, wenn sie wiederverwendbar sind.
+
+2. **Code-Formatting**: Vor jedem Commit `sail pint` ausführen.
+
+3. **Docker**: Entwicklung erfolgt ausschließlich über Laravel Sail. Lokale PHP-Installation nicht verwenden.
+
+4. **SOLID Principles**: Code sollte SOLID-Prinzipien folgen (siehe User Rules).
+
+5. **Keine Kommentare**: Keine selbst-erklärenden Code-Kommentare (siehe User Rules).
+
+## Bekannte Packages
+
+- `Webkult\ShirtIGoImporter`: Custom Import-Funktionalität
+
+## Memory Bank
+
+Bei komplexen Aufgaben oder wenn Kontext benötigt wird, die Memory Bank unter `memory-bank/` konsultieren:
+- `projectbrief.md` - Projekt-Übersicht
+- `techContext.md` - Technologie-Details
+- `systemPatterns.md` - Architektur-Patterns
+- `activeContext.md` - Aktueller Arbeitskontext
+- `progress.md` - Projekt-Status

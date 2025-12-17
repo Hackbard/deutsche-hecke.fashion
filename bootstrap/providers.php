@@ -43,4 +43,8 @@ return [
     Webkul\Tax\Providers\TaxServiceProvider::class,
     Webkul\Theme\Providers\ThemeServiceProvider::class,
     Webkul\User\Providers\UserServiceProvider::class,
+    /**
+     * Webkult's service providers.
+     */
+    Webkult\ShirtIGoImporter\Providers\ShirtIGoImporterServiceProvider::class,
 ];
